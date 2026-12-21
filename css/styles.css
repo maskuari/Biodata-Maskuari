@@ -1165,13 +1165,45 @@ p {
     cursor: pointer;
 }
 
-@media (min-width: 1181px) and (prefers-reduced-motion: no-preference) {
-    .page.active { animation: pageIn 180ms ease-out; }
-    .page.active .skill-bar b { animation: fillSkill 420ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+    /* Animate sections as a group so long grids only need one transition. */
+    .page.active > :is(.home-grid, .page-shell, .contact-grid) > * {
+        animation: pageIn 560ms cubic-bezier(.22, .68, .24, 1) backwards;
+    }
+    .page.active > :is(.home-grid, .page-shell, .contact-grid) > :not(:first-child) {
+        animation-delay: 85ms;
+    }
+    .page.active .skill-bar b {
+        animation: fillSkill 850ms ease-out 160ms backwards;
+    }
+    .nav-pill.active svg, .mobile-nav button.active svg {
+        animation: navPop 440ms ease-out;
+    }
+    .ambient span {
+        animation: floatY 9s ease-in-out infinite alternate;
+    }
+    .ambient span:nth-child(2) { animation-duration: 6s; animation-delay: -4s; }
+    .ambient span:nth-child(3) { animation-duration: 11s; animation-delay: -9s; }
+    .ambient span:nth-child(4) { animation-duration: 7s; animation-delay: -2s; }
+}
+
+@media (max-width: 1180px) and (prefers-reduced-motion: no-preference) {
+    .page.active > :is(.home-grid, .page-shell, .contact-grid) > * {
+        animation-duration: 460ms;
+    }
+    /* The photo comes first on narrow screens. */
+    .page.active .home-grid > .portrait-panel { animation-delay: 0ms; }
+    .page.active .home-grid > .hero-card { animation-delay: 85ms; }
 }
 
 @keyframes pageIn {
-    from { opacity: 0.5; transform: translateY(5px); }
+    from { opacity: 0; transform: translateY(22px); }
+}
+
+@keyframes navPop {
+    0% { transform: scale(.8); }
+    45% { transform: translateY(-3px) scale(1.15); }
+    100% { transform: none; }
 }
 
 @keyframes fillSkill {
@@ -1199,18 +1231,8 @@ p {
 }
 
 @keyframes floatY {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-18px) rotate(4deg);
-    }
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: translate(-10px, 12px) rotate(-25deg); }
+    to { transform: translate(18px, -30px) rotate(-15deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

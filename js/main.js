@@ -16,25 +16,24 @@ const mobileMenuToggle = document.querySelector("[data-menu-toggle]");
 const mobileMenuClose = document.querySelector("[data-menu-close]");
 const mobileNav = document.querySelector(".mobile-nav");
 const dockButtons = Array.from(mobileNav.querySelectorAll("button"));
-const menuBackground = document.querySelectorAll(".mobile-header, .page-stage, .mobile-nav, .credit-bar");
+const pageStage = document.querySelector(".page-stage");
+const menuBackground = document.querySelectorAll(".mobile-header, .page-stage, .mobile-nav");
 
-// Browser controls can reduce the visible height without resizing the fixed layout.
+// Cap the entire mobile layout when browser controls reduce the visible height.
 const viewport = window.visualViewport;
-function syncVisibleEdge() {
+function syncScreenHeight() {
     const root = document.documentElement;
     if (!viewport || viewport.scale > 1.01 || viewport.height <= 0) {
-        root.style.removeProperty("--visible-edge");
+        root.style.removeProperty("--screen-height");
         return;
     }
-    const edge = Math.floor(viewport.offsetTop + viewport.height);
-    root.style.setProperty("--visible-edge", edge + "px");
+    root.style.setProperty("--screen-height", Math.floor(viewport.height) + "px");
 }
 
-syncVisibleEdge();
-viewport?.addEventListener("resize", syncVisibleEdge);
-viewport?.addEventListener("scroll", syncVisibleEdge);
-window.addEventListener("pageshow", syncVisibleEdge);
-window.addEventListener("resize", syncVisibleEdge);
+syncScreenHeight();
+viewport?.addEventListener("resize", syncScreenHeight);
+window.addEventListener("pageshow", syncScreenHeight);
+window.addEventListener("resize", syncScreenHeight);
 
 function refreshIcons() {
     if (window.lucide) {
@@ -139,6 +138,7 @@ function showPage(pageName, push = true) {
     pauseVideos();
     pages.forEach((page) => page.classList.toggle("active", page === target));
     setActiveButtons(target.id);
+    pageStage.scrollTop = 0;
     window.scrollTo(0, 0);
     if (push) {
         const heading = target.querySelector("h1,h2");

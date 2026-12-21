@@ -17,6 +17,7 @@ const mobileMenuClose = document.querySelector("[data-menu-close]");
 const mobileNav = document.querySelector(".mobile-nav");
 const dockButtons = Array.from(mobileNav.querySelectorAll("button"));
 const pageStage = document.querySelector(".page-stage");
+document.querySelector(".refresh-page").addEventListener("click", () => window.location.reload());
 const menuBackground = document.querySelectorAll(".mobile-header, .page-stage, .mobile-nav");
 
 // Cap the entire mobile layout when browser controls reduce the visible height.

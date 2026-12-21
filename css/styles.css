@@ -78,23 +78,6 @@ body::before {
     background: var(--bg-overlay);
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: -18px;
-    z-index: -4;
-    pointer-events: none;
-    background-image: var(--bg-desktop);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    filter: blur(9px);
-    opacity: 0;
-    transform: scale(1.025);
-    animation: backgroundReveal 1600ms var(--ease) 120ms forwards;
-    will-change: filter, opacity, transform;
-}
-
 a {
     color: inherit;
     text-decoration: none;
@@ -134,16 +117,9 @@ button {
     transform: rotate(-25deg);
 }
 .ambient span:nth-child(1) { --size: 17vw; left: -7%; top: 16%; }
-.ambient span:nth-child(2) { --size: 5vw; left: 56%; top: 13%; animation-delay: -5s; }
-.ambient span:nth-child(3) { --size: 23vw; right: -9%; bottom: 2%; animation-delay: -9s; }
-.ambient span:nth-child(4) { --size: 8vw; left: 43%; bottom: 3%; animation-delay: -2s; }
-
-@media (min-width: 1181px) and (prefers-reduced-motion: no-preference) {
-    .ambient span { animation: drift 14s ease-in-out infinite alternate; }
-}
-@keyframes drift {
-    to { translate: 18px -32px; }
-}
+.ambient span:nth-child(2) { --size: 5vw; left: 56%; top: 13%; }
+.ambient span:nth-child(3) { --size: 23vw; right: -9%; bottom: 2%; }
+.ambient span:nth-child(4) { --size: 8vw; left: 43%; bottom: 3%; }
 
 .topbar {
     position: sticky;
@@ -357,9 +333,6 @@ button {
     display: none;
     overflow: auto;
     padding: 0 4px 18px;
-    opacity: 0;
-    transform: translateY(18px) scale(0.992);
-    filter: blur(7px);
     scrollbar-width: thin;
     scrollbar-color: rgba(37, 99, 235, 0.22) transparent;
 }
@@ -376,14 +349,6 @@ button {
 
 .page.active {
     display: block;
-    animation: pageIn 460ms var(--ease) backwards;
-    opacity: 1;
-    transform: none;
-    filter: none;
-}
-
-.page.active :is(.hero-card, .portrait-panel, .page-head, .profile-card, .info-card, .timeline-card, .algoplay-card, .project-card, .skill-bar, .achievement-grid article, .contact-card, .social-board, .porto-examples) {
-    animation: elementReveal 460ms var(--ease) backwards;
 }
 
 .page-shell {
@@ -557,7 +522,7 @@ p {
     backdrop-filter: none;
     transform: perspective(1200px) rotateY(-5deg) rotateZ(-1.8deg);
     transform-origin: center;
-    transition: transform 820ms var(--ease);
+    transition: transform 240ms var(--ease);
 }
 
 .portrait-panel > img {
@@ -569,8 +534,7 @@ p {
     border-radius: 42px;
     transform: none;
     transform-origin: center;
-    transition: transform 820ms var(--ease), border-radius 820ms var(--ease);
-    will-change: transform, border-radius;
+    transition: transform 240ms var(--ease);
 }
 
 .portrait-panel::before {
@@ -582,7 +546,7 @@ p {
     border-radius: 44px;
     background: var(--surface);
     transform: rotate(2.4deg);
-    transition: transform 820ms var(--ease), inset 820ms var(--ease);
+    transition: transform 240ms var(--ease);
 }
 
 .portrait-panel:hover > img,
@@ -986,7 +950,7 @@ p {
     margin-top: 12px;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--blue), var(--cyan), var(--green));
-    transition: width 1100ms var(--ease);
+    transform-origin: left;
 }
 
 .achievement-grid {
@@ -1149,8 +1113,7 @@ p {
     display: grid;
     place-items: center;
     padding: 24px;
-    background: rgba(7, 17, 38, 0.34);
-    backdrop-filter: blur(12px);
+    background: rgba(8, 11, 27, 0.72);
     animation: fadeIn 260ms ease both;
 }
 
@@ -1202,38 +1165,17 @@ p {
     cursor: pointer;
 }
 
+@media (min-width: 1181px) and (prefers-reduced-motion: no-preference) {
+    .page.active { animation: pageIn 180ms ease-out; }
+    .page.active .skill-bar b { animation: fillSkill 420ms ease-out; }
+}
+
 @keyframes pageIn {
-    from {
-        opacity: 0;
-        filter: blur(7px);
-        transform: translateY(18px) scale(0.992);
-    }
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0.5; transform: translateY(5px); }
 }
 
-@keyframes elementReveal {
-    from {
-        opacity: 0;
-        filter: blur(5px);
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-    }
-}
-
-@keyframes backgroundReveal {
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: scale(1);
-    }
+@keyframes fillSkill {
+    from { transform: scaleX(0); }
 }
 
 @keyframes fadeIn {
@@ -1339,11 +1281,6 @@ p {
     .porto-toggle,
     .mini-project-card {
         backdrop-filter: none;
-    }
-
-    .page.active {
-        opacity: 1;
-        animation: pageIn 720ms var(--ease) forwards;
     }
 
     body {
@@ -1587,7 +1524,6 @@ p {
     --glass: linear-gradient(135deg, #ffffff0d, transparent 55%), var(--surface);
 }
 
-body::after { display: none; }
 body::before {
     background:
         radial-gradient(ellipse 55% 70% at 8% 6%, var(--violet-glow), transparent 85%),
@@ -1808,10 +1744,6 @@ body::before {
 .mobile-header, .mobile-menu, .mobile-menu-backdrop { display: none; }
 .mobile-menu[hidden], .mobile-menu-backdrop[hidden] { display: none !important; }
 
-.topbar, .hero-card, .contact-card, .profile-card, .social-board {
-    backdrop-filter: blur(22px) saturate(145%);
-}
-
 .topbar, .modal-card {
     background: var(--surface-strong);
 }
@@ -1847,15 +1779,10 @@ body::before {
 
 @media (min-width: 1181px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     :is(.project-card, .timeline-card, .hero-card, .info-card):hover {
-        background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), #a99bff29, transparent), var(--glass);
-        border-color: color-mix(in srgb, var(--blue) 45%, var(--rim));
+        border-color: var(--blue);
     }
     .project-card:hover {
-        transform: perspective(1100px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    }
-    .btn {
-        translate: var(--pull-x, 0px) var(--pull-y, 0px);
-        transition: translate 220ms ease-out, transform 250ms cubic-bezier(.2, 1.6, .4, 1);
+        transform: translateY(-3px);
     }
 }
 
@@ -1865,19 +1792,10 @@ body::before {
     .ambient span:nth-child(1) { --size: 42vw; left: -18vw; }
     .ambient span:nth-child(3) { --size: 38vw; right: -14vw; }
     .ambient span:nth-child(even) { display: none; }
-    .page, .page.active {
-        opacity: 1;
-        transform: none;
-        filter: none;
-    }
-    .page.active { animation: none; }
-    .page.active :is(.hero-card, .portrait-panel, .page-head, .profile-card, .info-card, .timeline-card, .algoplay-card, .project-card, .skill-bar, .achievement-grid article, .contact-card, .social-board, .porto-examples) {
-        animation: none;
-    }
     .btn:hover, .project-card:hover, .timeline-card:hover, .info-card:hover, .achievement-grid article:hover, .social-board a:hover, .mini-project-card:hover {
         transform: none;
     }
-    .skill-bar b, .porto-panel { transition: none; }
+    .porto-panel { transition: none; }
     .portrait-panel, .portrait-panel > img, .portrait-panel::before {
         transition: none;
         will-change: auto;
@@ -1967,9 +1885,8 @@ body::before {
         background: var(--surface-strong);
         border-color: var(--rim);
         box-shadow: var(--shadow);
-        backdrop-filter: blur(16px) saturate(145%);
+        backdrop-filter: none;
     }
     .mobile-header, .mobile-nav, .mobile-brand-mark { border-radius: 999px; }
     .mobile-nav button { border-radius: 28px; }
-    .hero-card, .profile-card, .contact-card, .social-board { backdrop-filter: none; }
 }

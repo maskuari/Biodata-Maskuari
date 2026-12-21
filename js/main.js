@@ -17,43 +17,6 @@ const mobileMenuToggle = document.querySelector("[data-menu-toggle]");
 const mobileMenuClose = document.querySelector("[data-menu-close]");
 const secondaryPages = new Set(["bio", "education", "skills", "achievements"]);
 
-const glassMotion = window.matchMedia("(min-width: 1181px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-
-document.querySelectorAll(".hero-card, .project-card, .timeline-card, .info-card, .btn").forEach((element) => {
-    const button = element.matches(".btn");
-    const project = element.matches(".project-card");
-    let frame;
-
-    element.addEventListener("pointermove", (event) => {
-        if (!glassMotion.matches || event.pointerType === "touch") return;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-            const rect = element.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-            if (button) {
-                element.style.setProperty("--pull-x", (x - 0.5) * 10 + "px");
-                element.style.setProperty("--pull-y", (y - 0.5) * 8 + "px");
-                return;
-            }
-            element.style.setProperty("--x", x * 100 + "%");
-            element.style.setProperty("--y", y * 100 + "%");
-            if (project) {
-                element.style.setProperty("--tilt-x", (0.5 - y) * 5 + "deg");
-                element.style.setProperty("--tilt-y", (x - 0.5) * 5 + "deg");
-            }
-        });
-    });
-
-    element.addEventListener("pointerleave", () => {
-        cancelAnimationFrame(frame);
-        if (button) {
-            element.style.removeProperty("--pull-x");
-            element.style.removeProperty("--pull-y");
-        }
-    });
-});
-
 function refreshIcons() {
     if (window.lucide) {
         window.lucide.createIcons();
@@ -123,18 +86,9 @@ function pauseVideos() {
     document.querySelectorAll("video").forEach((video) => video.pause());
 }
 
-function animateSkills() {
-    skillBars.forEach((bar) => {
-        const fill = bar.querySelector("b");
-        fill.style.width = `${bar.dataset.skill || 0}%`;
-    });
-}
-
-function resetSkills() {
-    skillBars.forEach((bar) => {
-        bar.querySelector("b").style.width = "0";
-    });
-}
+skillBars.forEach((bar) => {
+    bar.querySelector("b").style.width = `${bar.dataset.skill || 0}%`;
+});
 
 function showPage(pageName) {
     const target = document.querySelector(`.page[data-page="${pageName}"]`);
@@ -146,18 +100,8 @@ function showPage(pageName) {
     pages.forEach((page) => page.classList.remove("active"));
     target.classList.add("active");
     target.scrollTop = 0;
-    if (window.matchMedia("(max-width: 1180px)").matches) {
-        window.scrollTo(0, 0);
-    } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    window.scrollTo(0, 0);
     setActiveButtons(pageName);
-
-    if (pageName === "skills") {
-        window.setTimeout(animateSkills, 120);
-    } else {
-        resetSkills();
-    }
 }
 
 function openModal(title, body) {

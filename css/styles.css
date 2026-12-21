@@ -190,6 +190,9 @@ h1 strong span { color: var(--mint); }
 .intro { max-width: 49ch; font-size: clamp(.98rem,1.16vw,1.16rem); line-height: 1.8; }
 .actions,.filters,.slide-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .actions { margin-top: 30px; }
+.instagram-promo span { text-align: left; font-size: .72rem; line-height: 1.25; color: var(--text); }
+.instagram-promo strong { display: block; font-size: .89rem; color: var(--ink); }
+.instagram-promo img { border-radius: 7px; }
 .btn,.portrait-link,.filters button,.slide-controls button,.modal-close,.mobile-menu-head button {
     display: inline-flex;
     align-items: center;
@@ -260,6 +263,8 @@ h1 strong span { color: var(--mint); }
 .featured { margin-top: clamp(52px,6vw,90px); }
 .featured-head,.mobile-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .featured-head h2 { font-size: clamp(1.4rem,2.4vw,2rem); }
+.featured-head h2 button { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; letter-spacing: inherit; }
+.featured-head h2 svg { color: var(--accent); }
 .slide-controls button,.modal-close,.mobile-menu-head button { min-height: 40px; width: 40px; padding: 0; }
 .showcase,.device-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px)/3); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 18px 0; }
 .showcase > *, .device-gallery > * { scroll-snap-align: start; }
@@ -670,7 +675,7 @@ h1 strong span { color: var(--mint); }
     h1 { font-size: clamp(2.3rem,min(12vw,8cqh),4.4rem); margin: 10px 0; }
     .intro { margin-inline: auto; font-size: .91rem; line-height: 1.5; text-wrap: pretty; }
     .availability { margin-inline: auto; font-size: .75rem; }
-    .hero-card .actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 410px; margin-inline: auto; gap: 8px; }
+    .hero-card .actions { display: grid; grid-template-columns: 2fr 3fr; max-width: 410px; margin-inline: auto; gap: 8px; }
     .hero-card .btn { gap: 6px; padding-inline: 4px; font-size: clamp(.75rem,3.5vw,.88rem); }
     .actions { margin-top: 16px; }
     .portrait-panel { width: min(46vw,25cqh,215px); aspect-ratio: 1/1.08; }

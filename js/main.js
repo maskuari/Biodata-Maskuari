@@ -153,20 +153,6 @@ const showcase = document.querySelector(".showcase");
 const projectGrid = document.querySelector(".project-grid");
 const filters = document.querySelectorAll("[data-filter]");
 
-// Reuse the original links and images so featured projects stay in sync.
-projectGrid.querySelectorAll(".project-card > img").forEach((image) => {
-    const card = image.parentElement;
-    const link = card.querySelector("a").cloneNode(false);
-    const label = document.createElement("span");
-    label.textContent = card.querySelector("h3").textContent;
-    const icon = card.querySelector("a i, a svg");
-    if (icon) label.append(icon.cloneNode(true));
-    const preview = image.cloneNode();
-    preview.alt = "";
-    link.append(preview, label);
-    showcase.append(link);
-});
-
 function moveShowcase(step) {
     const [first, second] = showcase.children;
     if (!second) return;

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
         content="Portfolio Maskuari, mahasiswa Pendidikan Komputer, frontend developer, designer, dan kreator aplikasi AlgoPlay.">
     <title>Maskuari | Portfolio</title>
@@ -401,19 +401,35 @@
     </main>
 
     <div class="mobile-menu-backdrop" data-mobile-menu-backdrop hidden></div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigasi lainnya" data-mobile-menu hidden>
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigasi lainnya" data-mobile-menu hidden>
         <div class="mobile-menu-head"><strong>Jelajahi</strong><button type="button" data-menu-close aria-label="Tutup menu"><i data-lucide="x"></i></button></div>
         <button type="button" data-page-target="bio"><i data-lucide="user-round"></i><span>Biodata</span><i data-lucide="arrow-up-right"></i></button>
         <button type="button" data-page-target="education"><i data-lucide="graduation-cap"></i><span>Pendidikan</span><i data-lucide="arrow-up-right"></i></button>
         <button type="button" data-page-target="skills"><i data-lucide="zap"></i><span>Keahlian</span><i data-lucide="arrow-up-right"></i></button>
         <button type="button" data-page-target="achievements"><i data-lucide="award"></i><span>Prestasi</span><i data-lucide="arrow-up-right"></i></button>
-    </nav>
+    </div>
     <nav class="mobile-nav" aria-label="Navigasi utama mobile">
-        <button class="active" type="button" data-page-target="home"><i data-lucide="house"></i><span>Beranda</span></button>
-        <button type="button" data-page-target="projects"><i data-lucide="grid-2x2"></i><span>Project</span></button>
-        <button type="button" data-page-target="experience"><i data-lucide="briefcase-business"></i><span>Pengalaman</span></button>
-        <button type="button" data-page-target="contact"><i data-lucide="message-circle"></i><span>Kontak</span></button>
-        <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false"><i data-lucide="menu"></i><span>Menu</span></button>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <button class="active" type="button" data-page-target="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg>
+            <span>Beranda</span>
+        </button>
+        <button type="button" data-page-target="projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z M2 11h20"/></svg>
+            <span>Project</span>
+        </button>
+        <button type="button" data-page-target="experience" aria-label="Aktivitas dan pengalaman">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20m-10-1v3"/></svg>
+            <span>Aktivitas</span>
+        </button>
+        <button type="button" data-page-target="contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-4.8A9 9 0 1 1 8 20Z M8 10h8m-8 4h5"/></svg>
+            <span>Kontak</span>
+        </button>
+        <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span>Menu</span>
+        </button>
     </nav>
 
     <footer class="credit-bar">

@@ -14,7 +14,9 @@ const mobileMenu = document.querySelector("[data-mobile-menu]");
 const mobileMenuBackdrop = document.querySelector("[data-mobile-menu-backdrop]");
 const mobileMenuToggle = document.querySelector("[data-menu-toggle]");
 const mobileMenuClose = document.querySelector("[data-menu-close]");
-const secondaryPages = new Set(["bio", "education", "skills", "achievements"]);
+const mobileNav = document.querySelector(".mobile-nav");
+const dockButtons = Array.from(mobileNav.querySelectorAll("button"));
+const menuBackground = document.querySelectorAll(".mobile-header, .page-stage, .mobile-nav, .credit-bar");
 
 function refreshIcons() {
     if (window.lucide) {
@@ -70,15 +72,19 @@ function setActiveButtons(pageName) {
         if (current) button.setAttribute("aria-current", "page");
         else button.removeAttribute("aria-current");
     });
-    mobileMenuToggle.classList.toggle("active", secondaryPages.has(pageName));
+    const activeIndex = dockButtons.findIndex((button) => button.dataset.pageTarget === pageName);
+    mobileMenuToggle.classList.toggle("active", activeIndex === -1);
+    mobileNav.style.setProperty("--position", activeIndex === -1 ? dockButtons.indexOf(mobileMenuToggle) : activeIndex);
 }
 
 function closeMobileMenu() {
-    if (!mobileMenu || !mobileMenuBackdrop || !mobileMenuToggle) return;
+    if (mobileMenu.hidden) return;
     mobileMenu.hidden = true;
     mobileMenuBackdrop.hidden = true;
     mobileMenuToggle.setAttribute("aria-expanded", "false");
     document.body.classList.remove("menu-open");
+    menuBackground.forEach((element) => { element.inert = false; });
+    mobileMenuToggle.focus({ preventScroll: true });
 }
 
 function toggleMobileMenu() {
@@ -91,7 +97,9 @@ function toggleMobileMenu() {
     mobileMenuBackdrop.hidden = false;
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     document.body.classList.add("menu-open");
-    mobileMenu.querySelector("button[data-page-target]")?.focus();
+    menuBackground.forEach((element) => { element.inert = true; });
+    const firstItem = mobileMenu.querySelector(".active") || mobileMenu.querySelector("[data-page-target]");
+    firstItem.focus({ preventScroll: true });
 }
 
 function pauseVideos() {
@@ -190,10 +198,7 @@ pageButtons.forEach((button) => {
 });
 
 mobileMenuToggle?.addEventListener("click", toggleMobileMenu);
-mobileMenuClose?.addEventListener("click", () => {
-    closeMobileMenu();
-    mobileMenuToggle?.focus();
-});
+mobileMenuClose.addEventListener("click", closeMobileMenu);
 mobileMenuBackdrop?.addEventListener("click", closeMobileMenu);
 window.matchMedia("(min-width: 1001px)").addEventListener("change", closeMobileMenu);
 
@@ -246,7 +251,6 @@ document.addEventListener("keydown", (event) => {
     if (!mobileMenu.hidden) {
         if (event.key === "Escape") {
             closeMobileMenu();
-            mobileMenuToggle.focus();
         }
         return;
     }

@@ -18,6 +18,24 @@ const mobileNav = document.querySelector(".mobile-nav");
 const dockButtons = Array.from(mobileNav.querySelectorAll("button"));
 const menuBackground = document.querySelectorAll(".mobile-header, .page-stage, .mobile-nav, .credit-bar");
 
+// Browser controls can reduce the visible height without resizing the fixed layout.
+const viewport = window.visualViewport;
+function syncVisibleEdge() {
+    const root = document.documentElement;
+    if (!viewport || viewport.scale > 1.01 || viewport.height <= 0) {
+        root.style.removeProperty("--visible-edge");
+        return;
+    }
+    const edge = Math.floor(viewport.offsetTop + viewport.height);
+    root.style.setProperty("--visible-edge", edge + "px");
+}
+
+syncVisibleEdge();
+viewport?.addEventListener("resize", syncVisibleEdge);
+viewport?.addEventListener("scroll", syncVisibleEdge);
+window.addEventListener("pageshow", syncVisibleEdge);
+window.addEventListener("resize", syncVisibleEdge);
+
 function refreshIcons() {
     if (window.lucide) {
         window.lucide.createIcons();

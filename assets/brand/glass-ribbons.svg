@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#227aff"/>
+      <stop offset=".34" stop-color="#55e7f7"/>
+      <stop offset=".6" stop-color="#6651fc"/>
+      <stop offset=".84" stop-color="#be71ff"/>
+      <stop offset="1" stop-color="#ffbce7"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".12" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".6" stop-color="#af9dff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#5346fa" stop-opacity=".66"/>
+    </linearGradient>
+    <path id="wave" d="M-50 520C310 125 385 810 860 380S1100 100 1260 80V320C1110 280 870 730 550 660S185 340-50 755Z"/>
+  </defs>
+  <use href="#wave" fill="url(#indigo)"/>
+  <use href="#wave" fill="url(#prism)" stroke="white" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M-40 990C260 980 372 543 801 763S1090 795 1240 660V1080H-40Z" fill="url(#indigo)" opacity=".74"/>
+  <path d="M-40 920C310 960 350 548 788 774S1090 790 1250 610V990C980 1240 622 683 291 944L-40 1130Z" fill="url(#prism)"/>
+  <path d="M-80 60C200 430 525 -180 905 50S1210 153 1280 30V-50H-80Z" fill="url(#indigo)" opacity=".55"/>
+</svg>

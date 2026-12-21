@@ -139,10 +139,12 @@ p, small { color: var(--text); }
 }
 .brand,.mobile-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.22rem; letter-spacing: -.055em; }
 .brand { margin-left: 10px; }
-.brand-logo img,.mobile-brand img { width: 38px; height: 38px; object-fit: contain; background: white; border-radius: 12px; }
-.brand span span,.brand-dot { color: var(--accent); }
-.logo-dark,[data-theme="dark"] .logo-light { display: none; }
-[data-theme="dark"] .logo-dark { display: block; }
+.brand-logo { flex: none; width: 40px; height: 40px; overflow: hidden; background: white; border-radius: 12px; }
+/* Frame the symbol in navigation and show the full wordmark in Contacts. */
+.brand-logo img { width: 100%; transform: scale(1.57) translateY(10%); }
+.brand-dot { color: var(--accent); }
+.brand,.mobile-brand { text-align: left; line-height: 1.15; }
+.brand small,.mobile-brand small { display: block; margin-top: 4px; font-size: .64rem; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
 .nav-pills { display: grid; gap: 5px; margin-block: auto; }
 .nav-pill,.theme-toggle,.mobile-menu > button {
     display: flex;
@@ -393,10 +395,14 @@ h1 strong span { color: var(--mint); }
 .info-card { display: grid; gap: 8px; padding: 20px 0; border-top: 1px solid var(--line); align-content: start; overflow-wrap: anywhere; }
 .info-card svg,.achievement-grid svg { color: var(--accent); width: 28px; height: 28px; margin-bottom: 12px; }
 .info-card span,.achievement-grid span,.timeline-card p { color: var(--text); font-size: .92rem; }
-.contact-grid { min-height: 65svh; grid-template-columns: 1fr 1fr; }
+.contact-grid { min-height: 65svh; grid-template-columns: 1fr 1fr; row-gap: 32px; }
 .contact-card h2 { margin-bottom: 18px; }
 .social-board a { display: flex; gap: 12px; align-items: center; padding: 20px 16px; font-weight: 700; font-size: .92rem; }
 .social-board img { width: 32px; height: 32px; object-fit: contain; border-radius: 10px; }
+.social-board h3 { grid-column: 1 / -1; }
+.brand-socials { grid-column: 1 / -1; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); padding-top: 22px; }
+.brand-socials h3 { display: flex; align-items: center; gap: 12px; }
+.brand-socials h3 img { width: 60px; height: 60px; border-radius: 14px; }
 .social-board a::after { content: "↗"; margin-left: auto; color: var(--accent); }
 
 /* Resume */
@@ -676,6 +682,7 @@ h1 strong span { color: var(--mint); }
     .timeline-card p { grid-column: 1; }
     .timeline-card span { font-size: .79rem; }
     .social-board { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .brand-socials { grid-template-columns: 1fr; }
     .social-board a { padding: 14px 10px; gap: 8px; font-size: .8rem; border-radius: 16px; }
     .social-board img { width: 26px; height: 26px; }
     .filters { width: 100%; display: grid; grid-template-columns: 1fr .9fr 1.1fr 1.1fr; gap: 2px; margin-bottom: 18px; }
@@ -750,7 +757,7 @@ h1 strong span { color: var(--mint); }
 @media (max-height: 480px) and (max-width: 1000px) {
     :root { --dock-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
     .mobile-header { margin-top: env(safe-area-inset-top); padding-block: 0; }
-    .mobile-brand img { width: 30px; height: 30px; }
+    .mobile-brand .brand-logo { width: 34px; height: 34px; }
     .mobile-header .theme-toggle { height: 40px; width: 40px; }
     .showcase img { max-height: 23cqh; }
     .mobile-nav button { min-height: 44px; gap: 3px; }

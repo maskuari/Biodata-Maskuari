@@ -888,9 +888,18 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.game-grid .project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.game-grid .project-card img {
+    display: block;
+    height: auto;
+}
+
 .game-grid .project-card div {
-    min-height: 156px;
-    height: 100%;
+    flex: 1;
     gap: 10px;
 }
 
@@ -1769,6 +1778,7 @@ body::before {
 .project-card.web-feature { border-color: var(--line); background: var(--surface); }
 .project-card img { height: 184px; }
 .project-card div:not(.uangku-preview, .uangku-preview-brand, .uangku-preview-panel) { min-height: 204px; }
+.game-grid .project-card > div { min-height: 0; }
 .project-card a { color: var(--blue); }
 
 .uangku-card .uangku-preview {

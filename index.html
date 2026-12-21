@@ -20,10 +20,6 @@
 </head>
 
 <body>
-    <div class="ambient" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-    </div>
-
     <header class="topbar">
         <button class="brand" type="button" data-page-target="home" aria-label="Buka halaman home">
             <span class="brand-logo">
@@ -34,16 +30,17 @@
         </button>
 
         <nav class="nav-pills" aria-label="Navigasi utama">
-            <button class="nav-pill active" type="button" data-page-target="home"><i data-lucide="home"></i>Home</button>
-            <button class="nav-pill" type="button" data-page-target="bio"><i data-lucide="user-round"></i>Bio</button>
+            <button class="nav-pill active" type="button" data-page-target="home"><i data-lucide="home"></i>Beranda</button>
+            <button class="nav-pill" type="button" data-page-target="bio"><i data-lucide="user-round"></i>Biodata</button>
             <button class="nav-pill" type="button" data-page-target="education"><i data-lucide="graduation-cap"></i>Pendidikan</button>
             <button class="nav-pill" type="button" data-page-target="projects"><i data-lucide="folder-kanban"></i>Project</button>
             <button class="nav-pill" type="button" data-page-target="experience"><i data-lucide="briefcase-business"></i>Pengalaman</button>
             <button class="nav-pill" type="button" data-page-target="skills"><i data-lucide="zap"></i>Skill</button>
             <button class="nav-pill" type="button" data-page-target="achievements"><i data-lucide="award"></i>Prestasi</button>
-            <button class="nav-pill" type="button" data-page-target="contact"><i data-lucide="send"></i>Contact</button>
+            <button class="nav-pill" type="button" data-page-target="contact"><i data-lucide="send"></i>Kontak</button>
         </nav>
 
+        <div class="local-time"><i data-lucide="map-pin"></i>Banjarmasin <time data-clock></time></div>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti mode gelap">
             <span class="theme-thumb">
                 <i class="theme-sun" data-lucide="sun"></i>
@@ -54,7 +51,7 @@
 
     <header class="mobile-header">
         <button class="mobile-brand" type="button" data-page-target="home" aria-label="Buka halaman Home">
-            <span class="mobile-brand-mark">M.</span><span>Maskuari<span class="brand-dot">.</span></span>
+            <img src="assets/optimized/logo-light.webp" alt=""><span>Maskuari<span class="brand-dot">.</span></span>
         </button>
         <button class="theme-toggle theme-toggle-mobile" type="button" data-theme-toggle aria-label="Ganti mode gelap">
             <span class="theme-thumb"><i class="theme-sun" data-lucide="sun"></i><i class="theme-moon" data-lucide="moon"></i></span>
@@ -65,13 +62,9 @@
         <section class="page active" id="home" data-page="home">
             <div class="home-grid">
                 <div class="hero-card">
-                    <p class="eyebrow"><span></span> Mahasiswa Pendidikan Komputer · Kreator Digital</p>
-                    <h1>Halo, saya <strong>Maskuari.</strong></h1>
-                    <p>
-                        Mahasiswa Pendidikan Komputer yang suka membangun web, desain visual,
-                        dokumentasi, dan aplikasi pembelajaran digital yang mudah digunakan
-                        dan punya karakter.
-                    </p>
+                    <p class="availability"><span></span> Terbuka untuk kolaborasi</p>
+                    <h1>Halo, saya<br><strong>Maskuari<span>.</span></strong></h1>
+                    <p class="intro">Saya mahasiswa Pendidikan Komputer di Banjarmasin. Saya membangun website, mendesain visual, dan membuat aplikasi untuk belajar.</p>
                     <div class="actions">
                         <button class="btn primary" type="button" data-page-target="projects">
                             <i data-lucide="sparkles"></i>
@@ -82,27 +75,32 @@
                             Hubungi Saya
                         </button>
                     </div>
-                    <div class="hero-tags" aria-label="Bidang yang ditekuni">
-                        <span>Frontend</span><span>Desain visual</span><span>Dokumentasi</span>
-                    </div>
                 </div>
-
                 <div class="portrait-panel">
-                    <img src="assets/maskuari.jpeg" alt="Foto profil Maskuari" fetchpriority="high" decoding="async">
-                    <div class="terminal-card">
-                        <div class="terminal-dots"><span></span><span></span><span></span></div>
-                        <code>maskuari.dev --frontend --creative</code>
-                    </div>
-                    <div class="mini-chip chip-location"><i data-lucide="map-pin"></i>Banjarmasin</div>
-                    <div class="mini-chip chip-role"><i data-lucide="wand-sparkles"></i>Creative Tech</div>
+                    <div class="orbit" aria-hidden="true"></div>
+                    <img src="assets/maskuari.jpeg" width="631" height="908" alt="Maskuari" fetchpriority="high">
+                    <span class="float-mark" aria-hidden="true"><i data-lucide="code-xml"></i></span>
+                    <span class="float-mark" aria-hidden="true"><i data-lucide="pen-tool"></i></span>
+                    <button type="button" class="portrait-link" data-page-target="bio">Kenali saya <i data-lucide="arrow-up-right"></i></button>
                 </div>
             </div>
+
+            <section class="featured" aria-label="Project pilihan">
+                <div class="featured-head">
+                    <h2>Project pilihan</h2>
+                    <div class="slide-controls">
+                        <button type="button" data-step="-1" aria-label="Project sebelumnya"><i data-lucide="arrow-left"></i></button>
+                        <button type="button" data-step="1" aria-label="Project berikutnya"><i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="showcase" tabindex="0" aria-label="Geser untuk melihat project lain"></div>
+            </section>
         </section>
 
         <section class="page" id="bio" data-page="bio">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Biodata</p>
+                    <p class="eyebrow">01 &nbsp;/&nbsp; Profil</p>
                     <h2>Biodata Diri</h2>
                 </div>
 
@@ -129,7 +127,7 @@
         <section class="page" id="education" data-page="education">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Pendidikan</p>
+                    <p class="eyebrow">02 &nbsp;/&nbsp; Riwayat studi</p>
                     <h2>Pendidikan</h2>
                 </div>
 
@@ -165,12 +163,18 @@
         <section class="page" id="projects" data-page="projects">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Project Showcase</p>
+                    <p class="eyebrow">03 &nbsp;/&nbsp; Karya</p>
                     <h2>Project</h2>
                 </div>
 
+                <div class="filters" role="group" aria-label="Filter project">
+                    <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+                    <button type="button" data-filter="game" aria-pressed="false">Game</button>
+                    <button type="button" data-filter="web" aria-pressed="false">Website</button>
+                    <button type="button" data-filter="android" aria-pressed="false">Android</button>
+                </div>
                 <div class="project-grid">
-                    <article class="project-card">
+                    <article class="project-card" data-category="game">
                         <img src="assets/optimized/aetheris.jpg" width="1917" height="1078" alt="Menu Aetheris dengan pilihan solo dan multiplayer" loading="lazy" decoding="async">
                         <div>
                             <span>Game Web Fantasi</span>
@@ -179,7 +183,7 @@
                             <a href="https://aetheris-five-henna.vercel.app/" target="_blank" rel="noopener" aria-label="Buka Project Aetheris">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-category="game">
                         <img src="assets/optimized/netguard.jpg" width="1917" height="1078" alt="Layar awal NetGuard Academy dengan maskot robot di ruang komputer" loading="lazy" decoding="async">
                         <div>
                             <span>Game Web Edukasi Jaringan</span>
@@ -188,7 +192,7 @@
                             <a href="https://netguardacademy.gt.tc/" target="_blank" rel="noopener" aria-label="Buka Project NetGuard Academy">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card uangku-card">
+                    <article class="project-card uangku-card" data-category="web">
                         <div class="uangku-preview" role="img" aria-label="Ilustrasi antarmuka Uangku dengan kartu saldo dan grafik keuangan">
                             <div class="uangku-preview-brand"><span class="uangku-mark">u.</span> uangku<span>.</span></div>
                             <div class="uangku-preview-panel"><small>Saldo yang tertata</small><strong>Rp 12.850.000</strong><span class="uangku-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -201,7 +205,7 @@
                             <a href="https://uangkuuu.infinityfreeapp.com/dashboard" target="_blank" rel="noopener noreferrer">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card web-feature">
+                    <article class="project-card web-feature" data-category="web">
                         <img src="assets/optimized/triowash.webp" alt="Preview Triowash" loading="lazy" decoding="async">
                         <div>
                             <span>Web Demo Pemesanan Laundry</span>
@@ -210,7 +214,7 @@
                             <a href="https://triowash.infinityfreeapp.com/" target="_blank" rel="noopener">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-category="web">
                         <img src="assets/optimized/bgify.webp" alt="Preview Bgify" loading="lazy" decoding="async">
                         <div>
                             <span>Hapus Background Foto</span>
@@ -219,7 +223,7 @@
                             <a href="https://maskuari-bgify.hf.space/" target="_blank" rel="noopener">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-category="web">
                         <img src="assets/optimized/groupify.webp" alt="Preview Groupify" loading="lazy" decoding="async">
                         <div>
                             <span>Pembuat Kelompok</span>
@@ -228,7 +232,7 @@
                             <a href="https://groupifly.netlify.app/" target="_blank" rel="noopener">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-category="web">
                         <img src="assets/optimized/wedding-coklat.webp" alt="Preview undangan pernikahan coklat" loading="lazy" decoding="async">
                         <div>
                             <span>Web Undangan Pernikahan</span>
@@ -237,7 +241,7 @@
                             <a href="https://up-coklat.vercel.app/" target="_blank" rel="noopener">Buka Project <i data-lucide="arrow-up-right"></i></a>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-category="web">
                         <img src="assets/optimized/wedding-pink.webp" alt="Preview undangan pernikahan pink" loading="lazy" decoding="async">
                         <div>
                             <span>Web Undangan Pernikahan</span>
@@ -248,12 +252,12 @@
                     </article>
                 </div>
 
-                <div class="porto-examples">
+                <div class="porto-examples" data-category="web">
                     <button class="porto-toggle" type="button" data-portfolio-toggle aria-expanded="false">
-                        <span>Beberapa contoh web Porto yang pernah saya buat :</span>
+                        <span>Website portofolio lainnya</span>
                         <i data-lucide="chevron-down"></i>
                     </button>
-                    <div class="porto-panel" data-portfolio-panel>
+                    <div class="porto-panel" data-portfolio-panel hidden>
                         <a class="mini-project-card" href="https://yudaporto.vercel.app/" target="_blank" rel="noopener">
                             <img src="assets/optimized/porto-yuda.webp" alt="Preview portfolio Yuda" loading="lazy" decoding="async">
                             <div>
@@ -275,7 +279,7 @@
                     </div>
                 </div>
 
-                <article class="algoplay-card">
+                <article class="algoplay-card" data-category="android">
                     <div class="algoplay-copy">
                         <span class="project-label">Android App</span>
                         <h3>AlgoPlay</h3>
@@ -303,7 +307,7 @@
         <section class="page" id="experience" data-page="experience">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Pengalaman</p>
+                    <p class="eyebrow">04 &nbsp;/&nbsp; Organisasi & kegiatan</p>
                     <h2>Pengalaman</h2>
                 </div>
 
@@ -330,7 +334,7 @@
         <section class="page" id="skills" data-page="skills">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Skill</p>
+                    <p class="eyebrow">05 &nbsp;/&nbsp; Keahlian</p>
                     <h2>Keahlian</h2>
                 </div>
 
@@ -354,7 +358,7 @@
         <section class="page" id="achievements" data-page="achievements">
             <div class="page-shell">
                 <div class="page-head">
-                    <p class="eyebrow"><span></span> Prestasi</p>
+                    <p class="eyebrow">06 &nbsp;/&nbsp; Penghargaan</p>
                     <h2>Prestasi</h2>
                 </div>
 
@@ -376,7 +380,7 @@
         <section class="page" id="contact" data-page="contact">
             <div class="contact-grid">
                 <div class="contact-card">
-                    <p class="eyebrow"><span></span> Contact</p>
+                    <p class="eyebrow">07 &nbsp;/&nbsp; Hubungi saya</p>
                     <h2>Sosial Media & Kontak</h2>
                     <p>Kirim email atau cek sosial media dan repository project.</p>
                     <div class="actions">
@@ -405,7 +409,7 @@
         <button type="button" data-page-target="achievements"><i data-lucide="award"></i><span>Prestasi</span><i data-lucide="arrow-up-right"></i></button>
     </nav>
     <nav class="mobile-nav" aria-label="Navigasi utama mobile">
-        <button class="active" type="button" data-page-target="home"><i data-lucide="house"></i><span>Home</span></button>
+        <button class="active" type="button" data-page-target="home"><i data-lucide="house"></i><span>Beranda</span></button>
         <button type="button" data-page-target="projects"><i data-lucide="grid-2x2"></i><span>Project</span></button>
         <button type="button" data-page-target="experience"><i data-lucide="briefcase-business"></i><span>Pengalaman</span></button>
         <button type="button" data-page-target="contact"><i data-lucide="message-circle"></i><span>Kontak</span></button>
@@ -413,20 +417,20 @@
     </nav>
 
     <footer class="credit-bar">
-        <span>Credit: Maskuari</span>
-        <span>Portfolio Interactive 2026</span>
+        <span>&copy; 2026 Maskuari</span>
+        <span>Banjarmasin, Indonesia</span>
     </footer>
 
-    <div class="modal-backdrop" data-modal hidden>
-        <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <dialog class="modal-backdrop" data-modal aria-labelledby="modal-title">
+        <article class="modal-card">
             <button class="modal-close" type="button" data-modal-close aria-label="Tutup popup">
                 <i data-lucide="x"></i>
             </button>
-            <p class="eyebrow"><span></span> Detail</p>
+            <p class="eyebrow">Detail</p>
             <h2 id="modal-title" data-modal-title></h2>
             <p data-modal-body></p>
         </article>
-    </div>
+    </dialog>
 </body>
 
 </html>

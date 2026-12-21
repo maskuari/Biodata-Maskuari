@@ -7,7 +7,6 @@ const modal = document.querySelector("[data-modal]");
 const modalTitle = document.querySelector("#modal-title");
 const modalBody = document.querySelector(".modal-card [data-modal-body]");
 const modalClose = document.querySelector("[data-modal-close]");
-const portraitPanel = document.querySelector(".portrait-panel");
 const themeButtons = document.querySelectorAll("[data-theme-toggle]");
 const portfolioToggle = document.querySelector("[data-portfolio-toggle]");
 const portfolioPanel = document.querySelector("[data-portfolio-panel]");
@@ -54,11 +53,24 @@ const preferredTheme = getSavedTheme()
 
 applyTheme(preferredTheme);
 
+const clock = document.querySelector("[data-clock]");
+const localTime = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit"
+});
+function updateClock() {
+    clock.textContent = localTime.format(new Date()) + " WITA";
+}
+updateClock();
+setInterval(updateClock, 15000);
+
 function setActiveButtons(pageName) {
     pageButtons.forEach((button) => {
-        button.classList.toggle("active", button.dataset.pageTarget === pageName);
+        const current = button.dataset.pageTarget === pageName;
+        button.classList.toggle("active", current);
+        if (current) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
     });
-    mobileMenuToggle?.classList.toggle("active", secondaryPages.has(pageName));
+    mobileMenuToggle.classList.toggle("active", secondaryPages.has(pageName));
 }
 
 function closeMobileMenu() {
@@ -90,35 +102,71 @@ skillBars.forEach((bar) => {
     bar.querySelector("b").style.width = `${bar.dataset.skill || 0}%`;
 });
 
-function showPage(pageName) {
-    const target = document.querySelector(`.page[data-page="${pageName}"]`);
-    if (!target) return;
+function showPage(pageName, push = true) {
+    const target = Array.from(pages).find((page) => page.dataset.page === pageName) || pages[0];
     closeMobileMenu();
-    if (target.classList.contains("active")) return;
+    if (modal.open) modal.close();
+    if (push && !target.classList.contains("active")) {
+        history.pushState(null, "", "#" + target.id);
+    }
 
     pauseVideos();
-    pages.forEach((page) => page.classList.remove("active"));
-    target.classList.add("active");
-    target.scrollTop = 0;
+    pages.forEach((page) => page.classList.toggle("active", page === target));
+    setActiveButtons(target.id);
     window.scrollTo(0, 0);
-    setActiveButtons(pageName);
+    if (push) {
+        const heading = target.querySelector("h1,h2");
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+    }
 }
 
-function openModal(title, body) {
-    if (!modal || !modalTitle || !modalBody) return;
+window.addEventListener("popstate", () => showPage(location.hash.slice(1), false));
 
-    modalTitle.textContent = title;
-    modalBody.textContent = body;
-    modal.hidden = false;
-    document.body.classList.add("modal-open");
+const showcase = document.querySelector(".showcase");
+const projectGrid = document.querySelector(".project-grid");
+const filters = document.querySelectorAll("[data-filter]");
+
+// Reuse the original links and images so featured projects stay in sync.
+projectGrid.querySelectorAll(".project-card > img").forEach((image) => {
+    const card = image.parentElement;
+    const link = card.querySelector("a").cloneNode(false);
+    const label = document.createElement("span");
+    label.textContent = card.querySelector("h3").textContent;
+    const icon = card.querySelector("a i, a svg");
+    if (icon) label.append(icon.cloneNode(true));
+    const preview = image.cloneNode();
+    preview.alt = "";
+    link.append(preview, label);
+    showcase.append(link);
+});
+
+function moveShowcase(step) {
+    const [first, second] = showcase.children;
+    if (!second) return;
+    const stride = second.offsetLeft - first.offsetLeft;
+    const end = showcase.scrollWidth - showcase.clientWidth;
+    let left = showcase.scrollLeft + step * stride;
+    if (step > 0 && showcase.scrollLeft >= end - 2) left = 0;
+    if (step < 0 && showcase.scrollLeft <= 2) left = end;
+    showcase.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-function closeModal() {
-    if (!modal) return;
+document.querySelectorAll("[data-step]").forEach((button) => {
+    button.addEventListener("click", () => moveShowcase(Number(button.dataset.step)));
+});
 
-    modal.hidden = true;
-    document.body.classList.remove("modal-open");
-}
+filters.forEach((button) => {
+    button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        pauseVideos();
+        filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        document.querySelectorAll("[data-category]").forEach((item) => {
+            item.hidden = category !== "all" && category !== item.dataset.category;
+        });
+        projectGrid.hidden = category === "android";
+    });
+});
 
 async function copyEmail() {
     const email = copyEmailButton.dataset.copyEmail;
@@ -147,20 +195,10 @@ mobileMenuClose?.addEventListener("click", () => {
     mobileMenuToggle?.focus();
 });
 mobileMenuBackdrop?.addEventListener("click", closeMobileMenu);
-window.matchMedia("(min-width: 1181px)").addEventListener("change", closeMobileMenu);
+window.matchMedia("(min-width: 1001px)").addEventListener("change", closeMobileMenu);
 
 if (copyEmailButton) {
     copyEmailButton.addEventListener("click", copyEmail);
-}
-
-if (portraitPanel && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    ["pointerenter", "focusin"].forEach((eventName) => {
-        portraitPanel.addEventListener(eventName, () => portraitPanel.classList.add("is-hovered"));
-    });
-
-    ["pointerleave", "focusout"].forEach((eventName) => {
-        portraitPanel.addEventListener(eventName, () => portraitPanel.classList.remove("is-hovered"));
-    });
 }
 
 themeButtons.forEach((button) => {
@@ -173,41 +211,52 @@ themeButtons.forEach((button) => {
 
 if (portfolioToggle && portfolioPanel) {
     portfolioToggle.addEventListener("click", () => {
-        const isOpen = portfolioPanel.classList.toggle("is-open");
+        const isOpen = portfolioPanel.hidden;
+        portfolioPanel.hidden = !isOpen;
         portfolioToggle.setAttribute("aria-expanded", String(isOpen));
     });
 }
 
 document.querySelectorAll("[data-modal-title][data-modal-body]").forEach((card) => {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
     card.addEventListener("click", () => {
-        openModal(card.dataset.modalTitle, card.dataset.modalBody);
+        modalTitle.textContent = card.dataset.modalTitle;
+        modalBody.textContent = card.dataset.modalBody;
+        modal.showModal();
+        document.body.classList.add("modal-open");
+    });
+    card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            card.click();
+        }
     });
 });
 
-if (modalClose) {
-    modalClose.addEventListener("click", closeModal);
-}
-
-if (modal) {
-    modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-            closeModal();
-        }
-    });
-}
+modalClose.addEventListener("click", () => modal.close());
+modal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
+});
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        if (mobileMenu && !mobileMenu.hidden) {
+    if (modal.open) return;
+    if (!mobileMenu.hidden) {
+        if (event.key === "Escape") {
             closeMobileMenu();
-            mobileMenuToggle?.focus();
-            return;
+            mobileMenuToggle.focus();
         }
-        closeModal();
         return;
     }
-
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("video,.device-gallery")) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    if (event.target.closest(".featured")) {
+        event.preventDefault();
+        moveShowcase(event.key === "ArrowLeft" ? -1 : 1);
+        return;
+    }
 
     const order = Array.from(navPills).map((button) => button.dataset.pageTarget);
     if (!order.length) return;
@@ -225,4 +274,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 refreshIcons();
-setActiveButtons(document.querySelector(".page.active")?.dataset.page || "home");
+showPage(location.hash.slice(1), false);
